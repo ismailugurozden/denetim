@@ -1,0 +1,51 @@
+{
+  "name": "isohaccp-compliance-compiler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministik Uyumluluk ve Taslak Derleyici — ISO 9001:2026, HACCP, CE Teknik Dosya Derleyicisi",
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "frontend",
+    "staff-console"
+  ],
+  "scripts": {
+    "build": "node scripts/generate-icons.mjs && npm run build --workspace=@isohaccp/compiler-core && npm run build --workspace=@isohaccp/rule-packs && node scripts/sign-rulepack-ed25519.mjs && npm run build --workspace=@isohaccp/backend && npm run build --workspace=@isohaccp/frontend && npm run build --workspace=@isohaccp/staff-console",
+    "lint": "eslint packages/compiler-core/src packages/rule-packs/src backend/src frontend/src staff-console/src",
+    "format:check": "prettier --check \"packages/*/src/**/*.{ts,tsx}\" \"backend/src/**/*.ts\" \"frontend/src/**/*.{ts,tsx}\" \"staff-console/src/**/*.{ts,tsx}\"",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:watch": "vitest",
+    "dev": "node scripts/start-dev.mjs",
+    "dev:backend": "npm run dev --workspace=@isohaccp/backend",
+    "dev:frontend": "npm run dev --workspace=@isohaccp/frontend",
+    "dev:staff": "npm run dev --workspace=@isohaccp/staff-console",
+    "start:e2e": "node scripts/start-e2e.mjs"
+  },
+  "devDependencies": {
+    "@cyclonedx/cyclonedx-library": "^10.5.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^3.2.7",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "ajv-formats-draft2019": "^1.6.1",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^29.1.1",
+    "jsqr": "^1.4.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

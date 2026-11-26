@@ -1,0 +1,15 @@
+{
+  "name": "ISOHACCP Compliance Engine",
+  "short_name": "ISOHACCP",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#06B6D4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+name: ISOHACCP Compliance Compiler CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  node-build-and-test:
+    name: Node 22 Build, Audit & Vitest
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Production dependency vulnerability audit
+        run: npm audit --omit=dev
+
+      - name: Build all workspaces and sign Ed25519 rulepack
+        run: npm run build
+
+      - name: Run ESLint code quality checks
+        run: npm run lint
+
+      - name: Run all deterministic, RLS, React UI & security tests
+        run: npm test
+
+  rust-airgapped-core:
+    name: Rust / Tauri Air-Gapped Core Tests
+    runs-on: ubuntu-latest
+    env:
+      RUSTFLAGS: "-D warnings"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Tauri 2 Linux native dependencies
+        run: >-
+          sudo apt-get update && sudo apt-get install -y
+          libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev
+          librsvg2-dev libsoup-3.0-dev pkg-config
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build rulepack, frontend dist & icons for Tauri
+        run: >-
+          npm ci &&
+          node scripts/generate-icons.mjs &&
+          npm run build --workspace=@isohaccp/compiler-core &&
+          npm run build --workspace=@isohaccp/rule-packs &&
+          npm run build --workspace=@isohaccp/frontend &&
+          node scripts/sign-rulepack-ed25519.mjs
+
+      - name: Run Cargo tests with zero compiler warnings
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+  playwright-e2e:
+    name: Playwright Dual-Port E2E Verification
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies & Playwright Chromium
+        run: npm ci && npx playwright install chromium --with-deps
+
+      - name: Build workspaces
+        run: npm run build
+
+      - name: Start servers and run Playwright E2E suite
+        run: |
+          node scripts/start-dev.mjs &
+          SERVER_PID=$!
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3001/api/v1/health >/dev/null 2>&1 && curl -fsS http://127.0.0.1:5173 >/dev/null 2>&1 && curl -fsS http://127.0.0.1:5174 >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+          npx playwright test
+          TEST_EXIT=$?
+          kill $SERVER_PID || true
+          exit $TEST_EXIT
+
+  real-postgres-16-rls:
+    name: Real PostgreSQL 16 FORCE RLS & Trigger Test
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: isohaccp_e2e
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: e2e_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d isohaccp_e2e"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      staff_postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: isohaccp_staff_e2e
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: e2e_ci_password
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d isohaccp_staff_e2e"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      NODE_ENV: test
+      E2E_REAL_PG_URL: postgres://postgres:e2e_ci_password@127.0.0.1:5432/isohaccp_e2e
+      E2E_REAL_STAFF_PG_URL: postgres://postgres:e2e_ci_password@127.0.0.1:5433/isohaccp_staff_e2e
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install and build workspaces
+        run: npm ci && npm run build --workspace=@isohaccp/compiler-core && npm run build --workspace=@isohaccp/rule-packs
+
+      - name: Verify PostgreSQL 16 RLS isolation and immutable ledger triggers
+        run: npx vitest run tests/real-postgres-rls.test.ts
+
+  docker-build-check:
+    name: Docker Compose & Multi-Stage Image Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose syntax & build images
+        run: >-
+          docker compose config -q &&
+          docker build -f backend/Dockerfile . &&
+          docker build -f frontend/Dockerfile . &&
+          docker build -f staff-console/Dockerfile .

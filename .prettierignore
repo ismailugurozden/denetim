@@ -1,0 +1,8 @@
+dist/
+node_modules/
+coverage/
+src-tauri/target/
+data/
+backups/
+*.min.js
+package-lock.json

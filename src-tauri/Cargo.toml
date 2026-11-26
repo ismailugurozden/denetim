@@ -1,0 +1,23 @@
+[package]
+name = "isohaccp-airgapped"
+version = "1.0.0"
+description = "Deterministik Uyumluluk Derleyicisi — Hava Boşluklu (Air-Gapped) Yerel Motor"
+authors = ["Compliance Compiler Engineering"]
+edition = "2021"
+
+[lib]
+name = "isohaccp_airgapped_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+sha2 = "0.10"
+hex = "0.4"
+chrono = { version = "0.4", features = ["serde"] }
+ed25519-dalek = "2"

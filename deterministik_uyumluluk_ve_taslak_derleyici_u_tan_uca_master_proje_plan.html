@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deterministik Uyumluluk ve Taslak Derleyici — Uçtan Uca Master Proje Planı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,100,600;12..96,100,700&family=DM+Serif+Display:ital@0;1&family=Google+Sans+Code:wght@400;500&family=Google+Sans+Flex:opsz,wdth,wght@8..144,100,400;8..144,100,500;8..144,100,600&display=swap" rel="stylesheet">
+  <style>
+    /* family: Tech grotesk · tier: utilitarian (regulatory software architecture, compiler spec & B2B legal plan) · headline: Bricolage Grotesque 700 (wdth 100) + callout: DM Serif Display italic · palette: white paper + deep cobalt accent · image radius: 0px · emphasis moment: 94% gross margin numeral · signature element: mutual-exclusion CE/ISO/HACCP DAG diagram + 90-day execution matrix */
+    :root {
+      --paper: #FFFFFF;
+      --ink: #111214;
+      --ink2: #2E3136;
+      --mute: #50555C;
+      --hair: #DADDE1;
+      --accent: #2575FC;
+      --accent-text: #0B4F9E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Google Sans Flex', sans-serif;
+      font-variation-settings: "wdth" 100;
+      font-size: 16px;
+      line-height: 27px;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 68px 112px 92px;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 16px;
+      border-bottom: 4px solid var(--ink);
+      margin-bottom: 46px;
+    }
+
+    .mono-label {
+      font-family: 'Google Sans Code', monospace;
+      font-size: 12px;
+      line-height: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mute);
+    }
+
+    .kicker {
+      font-family: 'Google Sans Code', monospace;
+      font-size: 12px;
+      line-height: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-text);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-variation-settings: "wdth" 100;
+      font-weight: 700;
+      font-size: 84px;
+      line-height: 88px;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .deck {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 28px;
+      line-height: 38px;
+      color: var(--ink2);
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .byline {
+      font-family: 'Google Sans Code', monospace;
+      font-size: 12px;
+      line-height: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mute);
+      padding-top: 16px;
+      border-top: 1px solid var(--hair);
+      margin-bottom: 69px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 48px;
+      align-items: end;
+      padding: 38px 0;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 114px;
+    }
+
+    .emphasis-numeral {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-variation-settings: "wdth" 100;
+      font-weight: 700;
+      font-size: 204px;
+      line-height: 184px;
+      letter-spacing: -0.03em;
+      color: var(--accent-text);
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hair);
+    }
+
+    .stat-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-variation-settings: "wdth" 100;
+      font-weight: 700;
+      font-size: 38px;
+      line-height: 44px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .sec {
+      margin-bottom: 114px;
+    }
+
+    .sec-head {
+      padding-top: 20px;
+      border-top: 1px solid var(--ink);
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-variation-settings: "wdth" 100;
+      font-weight: 700;
+      font-size: 44px;
+      line-height: 50px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-variation-settings: "wdth" 100;
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 30px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 48px;
+      margin-bottom: 46px;
+    }
+
+    .prose p {
+      max-width: 540px;
+      color: var(--ink2);
+      margin-bottom: 18px;
+    }
+
+    .callout-quote {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 32px;
+      line-height: 42px;
+      color: var(--ink);
+      padding: 28px 0;
+      border-top: 2px solid var(--accent);
+      border-bottom: 1px solid var(--hair);
+      margin: 46px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 28px 0 46px;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    th {
+      font-family: 'Google Sans Code', monospace;
+      font-size: 12px;
+      line-height: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mute);
+      text-align: left;
+      padding: 12px 12px 12px 0;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    td {
+      padding: 14px 12px 14px 0;
+      border-bottom: 1px solid var(--hair);
+      color: var(--ink2);
+      vertical-align: top;
+    }
+
+    .num-col {
+      white-space: nowrap;
+      font-family: 'Google Sans Code', monospace;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .code-block {
+      font-family: 'Google Sans Code', monospace;
+      font-size: 12px;
+      line-height: 19px;
+      color: var(--ink);
+      padding: 20px 0;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin: 24px 0 46px;
+    }
+
+    .full-bleed-band {
+      margin: 0 -112px 114px;
+      padding: 68px 112px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .full-bleed-band h2,
+    .full-bleed-band h3,
+    .full-bleed-band p,
+    .full-bleed-band .mono-label {
+      color: var(--paper);
+    }
+
+    .full-bleed-band a {
+      color: var(--paper);
+    }
+
+    .clause-box {
+      padding: 24px 0;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      margin-top: 24px;
+    }
+
+    .open-list {
+      list-style: none;
+      margin: 24px 0;
+    }
+
+    .open-list li {
+      padding: 16px 0;
+      border-top: 1px solid var(--hair);
+      color: var(--ink2);
+    }
+
+    .open-list li strong {
+      color: var(--ink);
+    }
+
+    .sources-list {
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 24px;
+      color: var(--ink2);
+    }
+
+    .sources-list li {
+      margin-bottom: 8px;
+    }
+
+    .folio {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid var(--ink);
+      margin-top: 92px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="mono-label">MİMARİ VE TİCARİ MASTER PLAN · SÜRÜM 1.0</div>
+      <div class="mono-label">ISO 9001:2026 · HACCP · CE TEKNİK DOSYA DERLEYİCİSİ</div>
+    </header>
+
+    <div class="kicker">DETERMİNİSTİK UYUMLULUK DERLEYİCİSİ (COMPLIANCE COMPILER)</div>
+    <h1>Sıfır Halüsinasyonlu<br>Şartname ve Taslak<br>Derleme Platformu</h1>
+    <p class="deck">
+      Olasılıksal dil modellerinin halüsinasyon riskini ve klasik QMS yazılımlarının boş klasör angaryasını ortadan kaldıran; müşteri ve ürün parametrelerinden bit-seviyesinde deterministik CE Teknik Dosyası, HACCP Planı ve ISO 9001:2026 taslağı derleyen B2B SaaS mimarisi.
+    </p>
+    <div class="byline">
+      HAZIRLAYAN: SİSTEM, MEVZUAT VE HUKUK MİMARİSİ ÇALIŞMA KOLLARI · KASIM 2026 · FİNANSAL RAKAMLAR MODEL TAHMİNİDİR, HUKUKİ TAVSİYE DEĞİLDİR
+    </div>
+
+    <section class="hero-grid">
+      <div>
+        <div class="mono-label">DETERMİNİSTİK BRÜT KÂR MARJI</div>
+        <div class="emphasis-numeral">%94</div>
+        <div class="mono-label">SIFIR LLM API TOKEN MALİYETİ · SAF AST KURAL MOTORU</div>
+      </div>
+      <div>
+        <p style="font-size: 17px; line-height: 28px; color: var(--ink2); margin-bottom: 28px;">
+          Küresel kalite yönetim yazılımı (QMS) pazarı 2026 yılında <a href="https://dimensionmarketresearch.com/report/quality-management-software-market/">13,90 milyar ABD doları</a> hacme ulaşırken, <a href="https://blog.auditortrainingonline.com/blog/iso-90012026-transition-dates-confirmed">16 Eylül 2026'da yayımlanan ISO 9001:2026</a> ve <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng">20 Ocak 2027'de yürürlüğe girecek (EU) 2023/1230 Makine Tüzüğü</a> tüm mevcut Word şablonlarını geçersiz kıldı. Platformumuz bir onay makamı gibi davranıp hukuki risk üstlenmez; üreticinin teknik verilerini alıp 10 dakikada eksiksiz ön taslağı derleyen <strong>parametrik mühendislik aracı</strong> olarak konumlanır.
+        </p>
+        <div class="stat-strip">
+          <div>
+            <div class="stat-num">$13,9B</div>
+            <div class="mono-label">2026 KÜRESEL QMS PAZARI (<a href="https://dimensionmarketresearch.com/report/quality-management-software-market/">DMR</a>)</div>
+          </div>
+          <div>
+            <div class="stat-num">2029</div>
+            <div class="mono-label">ISO 9001:2026 SON GEÇİŞ (<a href="https://www.sgs.com/en/showcases/iso-9001-2026-key-updates-and-transition-guidance">SGS</a>)</div>
+          </div>
+          <div>
+            <div class="stat-num">%0</div>
+            <div class="mono-label">ÜRETİCİ DIŞI YASAL RİSK (<a href="https://iupress.istanbul.edu.tr/journal/mecmua/article/urun-guvenligi-ve-teknik-duzenlemeler-kanunu-ugtdk-uyarinca-ureticinin-sorumlulugu?id=776109">7223 S.K.</a>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 1: MEVZUAT VE DETERMİNİSTİK KARAR AĞACI (DAG) -->
+    <section class="sec">
+      <div class="sec-head">
+        <div class="mono-label">BÖLÜM 01 · MEVZUAT VE KURAL MİMARİSİ</div>
+        <h2>Karşılıklı Dışlama Kurallı Deterministik Karar Ağacı (Decision DAG)</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="prose">
+          <p>
+            Piyasadaki basit şablon araçlarının ve dil modellerinin yaptığı en büyük hata, bir ürüne tüm direktifleri aynı anda yazarak gümrük ve denetim reddine yol açmaktır. Oysa <a href="https://eur-lex.europa.eu/eli/dir/2006/42/oj/eng">2006/42/EC Makine Direktifi Madde 1(2)(k)</a> ve <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng">(EU) 2023/1230 Makine Tüzüğü</a> uyarınca, hareketli aksamı olan bir makinede <a href="https://eur-lex.europa.eu/eli/dir/2014/35/oj/eng">2014/35/EU LVD (Alçak Gerilim Direktifi)</a> güvenlik hedefleri uygulanır (örneğin <code>EN 60204-1</code> standardı teknik dosyaya eklenir) ancak <strong>AB Uygunluk Beyanında (DoC) LVD ayrıca referans gösterilmez</strong>.
+          </p>
+          <p>
+            Benzer şekilde, üründe Wi-Fi, BLE veya hücresel bir radyo modülü bulunduğunda <a href="https://eur-lex.europa.eu/eli/dir/2014/53/oj/eng">2014/53/EU RED (Radyo Ekipmanları Direktifi) Madde 3.1(a) ve 3.1(b)</a> hükümleri doğrudan LVD ve <a href="https://eur-lex.europa.eu/eli/dir/2014/30/oj/eng">2014/30/EU EMC</a> direktiflerini kendi içine alır. Kural motorumuz bu karşılıklı dışlama (mutual exclusion) mantığını deterministik olarak çalıştırır.
+          </p>
+        </div>
+        <div>
+          <h3>Telif İhlalsiz Meta-Kural Prensibi</h3>
+          <p style="font-size: 15px; line-height: 24px; color: var(--ink2);">
+            ISO, CEN ve TSE standartlarının tam metinleri telif koruması altındadır. Veritabanımızda standardın telifli cümleleri değil; <strong>normatif madde kodu, zorunlu girdi parametresi, matematiksel eşik değeri ve müşterinin dokümanında bulunması gereken başlık iskeleti</strong> tutulur. Fiziksel test gereken her nokta <code>[TEST_RAPORU_GEREKLİ]</code> kilidiyle üretici mühendisine bırakılır.
+          </p>
+        </div>
+      </div>
+
+      <!-- SİGNATURE ELEMENT 1: STATİK SVG KARAR AĞACI (856px İÇİ) -->
+      <svg viewBox="0 0 856 260" width="856" height="260" xmlns="http://www.w3.org/2000/svg" style="display: block; margin: 16px 0 38px;">
+        <line x1="0" y1="1" x2="856" y2="1" stroke="var(--hair)" stroke-width="1"/>
+        <text x="0" y="24" font-family="'Google Sans Code', monospace" font-size="12" fill="var(--mute)">ŞEKİL 1 · ÜRÜN PARAMETRELERİNDEN DİREKTİF VE STANDART SEÇİMİNE GİDEN DETERMİNİSTİK DAG AKIŞI</text>
+
+        <!-- Girdi Kutusu -->
+        <rect x="0" y="48" width="188" height="176" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="14" y="74" font-family="'Google Sans Code', monospace" font-size="12" fill="var(--accent-text)">GİRDİ VEKTÖRÜ (ZOD)</text>
+        <text x="14" y="102" font-family="'Google Sans Flex', sans-serif" font-size="13" fill="var(--ink)">• hasMovingParts: bool</text>
+        <text x="14" y="126" font-family="'Google Sans Flex', sans-serif" font-size="13" fill="var(--ink)">• voltageAc: 0..1000 V</text>
+        <text x="14" y="150" font-family="'Google Sans Flex', sans-serif" font-size="13" fill="var(--ink)">• hasRadioModule: bool</text>
+        <text x="14" y="174" font-family="'Google Sans Flex', sans-serif" font-size="13" fill="var(--ink)">• foodContact: bool</text>
+        <text x="14" y="198" font-family="'Google Sans Flex', sans-serif" font-size="13" fill="var(--ink)">• marketDate &gt;= 2027-01-20</text>
+
+        <!-- Oklar 1 -->
+        <line x1="188" y1="88" x2="270" y2="88" stroke="var(--accent)" stroke-width="1.5"/>
+        <line x1="188" y1="136" x2="270" y2="136" stroke="var(--accent)" stroke-width="1.5"/>
+        <line x1="188" y1="184" x2="270" y2="184" stroke="var(--accent)" stroke-width="1.5"/>
+
+        <!-- Orta Karar Düğümleri -->
+        <rect x="270" y="48" width="256" height="52" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
+        <text x="284" y="70" font-family="'Google Sans Code', monospace" font-size="12" fill="var(--ink)">DÜĞÜM A · MAKİNE &amp; LVD DIŞLAMASI</text>
+        <text x="284" y="88" font-family="'Google Sans Flex', sans-serif" font-size="12" fill="var(--mute)">MovingParts=1 ise DoC: 2023/1230 (LVD hariç)</text>
+
+        <rect x="270" y="110" width="256" height="52" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
+        <text x="284" y="132" font-family="'Google Sans Code', monospace" font-size="12" fill="var(--ink)">DÜĞÜM B · RED KAPSAMA KURALI</text>
+        <text x="284" y="150" font-family="'Google Sans Flex', sans-serif" font-size="12" fill="var(--mute)">Radio=1 ise 2014/53/EU Madde 3.1a/b aktif</text>
+
+        <rect x="270" y="172" width="256" height="52" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
+        <text x="284" y="194" font-family="'Google Sans Code', monospace" font-size="12" fill="var(--ink)">DÜĞÜM C · GIDA HİJYEN &amp; CCP KURALI</text>
+        <text x="284" y="212" font-family="'Google Sans Flex', sans-serif" font-size="12" fill="var(--mute)">FoodContact=1 ise EN 1672-2 + ISO 22000 CCP</text>
+
+        <!-- Oklar 2 -->
+        <line x1="526" y1="74" x2="600" y2="74" stroke="var(--ink)" stroke-width="1.5"/>
+        <line x1="526" y1="136" x2="600" y2="136" stroke="var(--ink)" stroke-width="1.5"/>
+        <line x1="526" y1="198" x2="600" y2="198" stroke="var(--ink)" stroke-width="1.5"/>
+
+        <!-- Çıktı Taslak Paketi -->
+        <rect x="600" y="48" width="256" height="176" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="616" y="74" font-family="'Google Sans Code', monospace" font-size="12" fill="var(--accent-text)">DERLENEN TASLAK ÇIKTISI</text>
+        <text x="616" y="102" font-family="'Google Sans Flex', sans-serif" font-size="13" fill="var(--ink)">1. AB Uygunluk Beyanı (DoC) Taslağı</text>
+        <text x="616" y="126" font-family="'Google Sans Flex', sans-serif" font-size="13" fill="var(--ink)">2. EN ISO 12100 Risk Matrisi (.docx)</text>
+        <text x="616" y="150" font-family="'Google Sans Flex', sans-serif" font-size="13" fill="var(--ink)">3. HACCP CCP &amp; OPRP Planı (.pdf)</text>
+        <text x="616" y="174" font-family="'Google Sans Flex', sans-serif" font-size="13" fill="var(--ink)">4. ISO 9001:2026 Boşluk Matrisi</text>
+        <text x="616" y="198" font-family="'Google Sans Code', monospace" font-size="12" fill="var(--mute)">+ [ZORUNLU KANIT KİLİTLERİ]</text>
+        <line x1="0" y1="258" x2="856" y2="258" stroke="var(--hair)" stroke-width="1"/>
+      </svg>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tetikleyici Ürün Parametresi</th>
+            <th>Karar Ağacı Koşulu (AST)</th>
+            <th>Aktif Edilen Mevzuat ve Standart</th>
+            <th>Taslağa Enjekte Edilen Zorunlu Kanıt Kilidi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hareketli Aksam &amp; Tahrik Sistemi</strong></td>
+            <td class="num-col">hasMovingParts == true</td>
+            <td><a href="https://eur-lex.europa.eu/eli/dir/2006/42/oj/eng">2006/42/EC</a> ve 20.01.2027 sonrası <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng">(EU) 2023/1230</a> · EN ISO 12100 · EN ISO 13849-1</td>
+            <td><code>[KANIT_GEREKLİ: EN ISO 13849-1 Emniyet Devresi PLr Hesabı ve Koruyucu Doğrulama Kaydı]</code></td>
+          </tr>
+          <tr>
+            <td><strong>Şebeke Gerilimi (Radyo Modülsüz)</strong></td>
+            <td class="num-col">50 &lt;= Vac &lt;= 1000 &amp;&amp; !radio</td>
+            <td><a href="https://eur-lex.europa.eu/eli/dir/2014/35/oj/eng">2014/35/EU LVD</a> (Makine ise DoC'da gizlenir, Ek I'den bağlanır) · EN 60204-1 Madde 18</td>
+            <td><code>[TEST_RAPORU_GEREKLİ: EN 60204-1 Topraklama Sürekliliği ve İzolasyon Direnci Test No]</code></td>
+          </tr>
+          <tr>
+            <td><strong>Kablosuz Haberleşme (Wi-Fi/BLE)</strong></td>
+            <td class="num-col">hasRadioModule == true</td>
+            <td><a href="https://eur-lex.europa.eu/eli/dir/2014/53/oj/eng">2014/53/EU RED Madde 3.1a/b</a> · EN 300 328 · <a href="https://cra-decoded.com/blog/posts/ce-marking-for-software-under-the-cra/">AB CRA Ek VII Siber Güvenlik</a></td>
+            <td><code>[TEST_RAPORU_GEREKLİ: ETSI EN 300 328 RF Spektrum Raporu ve CRA Yazılım SBOM Listesi]</code></td>
+          </tr>
+          <tr>
+            <td><strong>Gıda Temas Yüzeyi &amp; Isıl İşlem</strong></td>
+            <td class="num-col">foodContact == true || tempC &gt; 0</td>
+            <td><a href="https://www.iso.org/standard/65464.html">ISO 22000:2018 Madde 8.5</a> · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:C:2022:355:FULL">Codex HACCP</a> · EN 1672-2 Hijyenik Tasarım</td>
+            <td><code>[SERTİFİKA_GEREKLİ: AISI 304/316 EN 10204 3.1 Sertifikası ve CCP Sıcaklık Validasyonu]</code></td>
+          </tr>
+          <tr>
+            <td><strong>Kalite Yönetim Sistemi &amp; Tasarım</strong></td>
+            <td class="num-col">isoScope == true</td>
+            <td><a href="https://www.tuv.com/world/en/revision-iso-9001-2026.html">ISO 9001:2026 Madde 4.1–10.3</a> (Madde 6.1 İklim/Sürdürülebilirlik ve 9.2.2 İç Denetim Hedefi)</td>
+            <td><code>[ONAY_GEREKLİ: Yönetimin Gözden Geçirmesi (YGG) Girdi Kayıtları ve Kalibrasyon Sertifikaları]</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- BÖLÜM 2: YAZILIM, AST DERLEYİCİ VE VERİTABANI MİMARİSİ -->
+    <section class="sec">
+      <div class="sec-head">
+        <div class="mono-label">BÖLÜM 02 · SİSTEM VE BELGE DERLEYİCİ MİMARİSİ</div>
+        <h2>Tip Güvenli Web Arayüzü, AST Kural Motoru ve SHA-256 Zinciri</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="prose">
+          <p>
+            İstemci katmanı <a href="https://react.dev/blog/2024/12/05/react-19">React 19</a>, <a href="https://www.typescriptlang.org/docs/handbook/2/basic-types.html">TypeScript</a>, <a href="https://vite.dev/guide/">Vite</a> ve <a href="https://zod.dev/">Zod</a> üzerinde çalışır. Kullanıcının yüklediği Excel (<code>.xlsx</code>), CSV veya teknik PDF formatındaki ürün ağaçları (BOM), ana arayüzü kilitlememek için izole bir Web Worker içinde <a href="https://github.com/TonyGermaneri/js-xlsx">SheetJS</a>, <a href="https://www.papaparse.com/">PapaParse</a> ve <a href="https://mozilla.github.io/pdf.js/">Mozilla PDF.js</a> ile ayrıştırılarak kanonik SI birimlerine dönüştürülür.
+          </p>
+          <p>
+            Arka uçta <a href="https://fastify.dev/">Fastify</a> üzerinde çalışan saf (pure) AST değerlendirici, seçilen kural paketini (<code>rule_packs</code>) ürün verisiyle çarpıştırır. Çıktı önce soyut bir <code>DocumentIR</code> ağacına, ardından paralel olarak <a href="https://docx.js.org/">docx.js</a> ile düzenlenebilir Word dosyasına ve <a href="https://pdf-lib.js.org/">pdf-lib</a> ile XMP metadata mühürlü PDF dosyasına derlenir.
+          </p>
+        </div>
+        <div>
+          <h3>Çift Dağıtım Topolojisi (Cloud + Air-Gapped)</h3>
+          <p style="font-size: 15px; line-height: 24px; color: var(--ink2);">
+            Küresel QMS pazarının <a href="https://dimensionmarketresearch.com/report/quality-management-software-market/">%60,2'si veri gizliliği nedeniyle on-premise</a> dağıtımı tercih etmektedir. Mimari, kod çatallamadan hem çok kiracılı bulut SaaS (<a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">PostgreSQL RLS</a> ile izole) hem de savunma/endüstriyel fabrikalar için <a href="https://docs.docker.com/compose/">Docker Compose</a> veya <a href="https://v2.tauri.app/">Tauri 2.0 + SQLite WAL</a> tabanlı internetten izole (air-gapped) yerel kurulum olarak çalışır.
+          </p>
+        </div>
+      </div>
+
+      <div class="code-block">-- PostgreSQL 15+ Değiştirilemez SHA-256 Kriptografik Denetim Defteri (Kaynak: https://www.postgresql.org/docs/current/pgcrypto.html)
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+CREATE TABLE sha256_audit_ledger (
+    sequence_id BIGSERIAL PRIMARY KEY,
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE RESTRICT,
+    compiled_draft_id UUID NOT NULL REFERENCES compiled_drafts(id) ON DELETE RESTRICT,
+    signer_tax_id VARCHAR(32) NOT NULL,
+    clickwrap_version VARCHAR(32) NOT NULL,
+    signer_ip INET NOT NULL,
+    input_payload_sha256 CHAR(64) NOT NULL,
+    rule_pack_sha256 CHAR(64) NOT NULL,
+    docx_sha256 CHAR(64) NOT NULL,
+    pdf_sha256 CHAR(64) NOT NULL,
+    prev_ledger_hash CHAR(64) NOT NULL,
+    ledger_record_hash CHAR(64) NOT NULL UNIQUE,
+    recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- UPDATE ve DELETE işlemlerini veritabanı çekirdeğinde engelleyen salt-eklenebilir (append-only) tetikleyici
+CREATE OR REPLACE FUNCTION fn_prevent_ledger_mutation() RETURNS TRIGGER AS $$
+BEGIN
+    RAISE EXCEPTION 'sha256_audit_ledger tablosu salt-eklenebilir yapidadir; gecmis denetim kayitlari degistirilemez.';
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_immutable_audit_ledger
+BEFORE UPDATE OR DELETE ON sha256_audit_ledger
+FOR EACH ROW EXECUTE FUNCTION fn_prevent_ledger_mutation();</div>
+    </section>
+
+    <!-- BÖLÜM 3: TAM HUKUKİ İZOLASYON BANDI (TEK FULL-BLEED BAND) -->
+    <section class="full-bleed-band">
+      <div class="mono-label" style="margin-bottom: 12px;">BÖLÜM 03 · SIFIR HUKUKİ SORUMLULUK MİMARİSİ (LEGAL FIREWALL)</div>
+      <h2 style="margin-bottom: 24px;">Tüm Yasal Sorumluluğu Karşı Tarafta Bırakan 4 Katmanlı Hukuki Kalkan</h2>
+      <p style="max-width: 720px; font-size: 17px; line-height: 28px; margin-bottom: 38px;">
+        Platformumuz hiçbir koşulda "geçerlilik belgesi", "uygunluk onayı" veya "sertifika" vermez. <a href="https://iupress.istanbul.edu.tr/journal/mecmua/article/urun-guvenligi-ve-teknik-duzenlemeler-kanunu-ugtdk-uyarinca-ureticinin-sorumlulugu?id=776109">7223 sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu Madde 4 ve Madde 21</a> ile <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52022XC0629(04)">AB Mavi Rehber (2022/C 247/01)</a> uyarınca teknik dosyanın doğruluğu ve ürün güvenliği sorumluluğu devredilemez biçimde <strong>İmalatçıya (Üreticiye)</strong> aittir.
+      </p>
+
+      <div class="clause-box">
+        <div class="mono-label" style="margin-bottom: 8px;">1. TACİR STATÜSÜ VE TBK MADDE 115–116 SORUMSUZLUK ANLAŞMASI</div>
+        <p style="font-size: 15px; line-height: 25px;">
+          Üyelik yalnızca vergi kimlik numarası (VKN) doğrulanan B2B tacirlere açıktır (<a href="https://dergipark.org.tr/tr/download/article-file/334390">6102 sayılı TTK Madde 18/2 Basiretli Tacir İlkesi</a>). <a href="https://www.ozderin.av.tr/news-and-events/sozlesmelerdeki-sorumsuzluk-kayitlari-1688727703">6098 sayılı Türk Borçlar Kanunu Madde 115 ve 116</a> çerçevesinde, yazılımımız kamu iznine tabi bir onay kurumu (Notified Body) faaliyeti yürütmediği için hafif kusurdan ve yardımcı kişilerin fiillerinden doğan sorumluluk tamamen kaldırılmış; dolaylı zararlar (gümrük reddi, ürün geri çağırma, idari para cezası, kâr kaybı) sözleşme dışı bırakılmıştır.
+        </p>
+      </div>
+
+      <div class="clause-box">
+        <div class="mono-label" style="margin-bottom: 8px;">2. PARASAL ÜST SINIR (LIABILITY CAP) MADDESİ</div>
+        <p style="font-size: 15px; line-height: 25px;">
+          Sözleşmesel sorumluluk üst sınırı: <em>"Kanunun emredici hükümleri saklı kalmak kaydıyla, Sağlayıcı'nın işbu Sözleşme'den doğabilecek her türlü doğrudan zarara ilişkin toplam kümülatif mali sorumluluğu, zarara sebep olan olayın gerçekleştiği tarihten önceki son 1 (bir) ay içinde Müşteri tarafından Sağlayıcı'ya fiilen ödenmiş olan net yazılım abonelik/kredi bedeli ile sınırlıdır."</em> (<a href="https://usercentrics.com/guides/website-disclaimers/software-disclaimers-explained/">Usercentrics SaaS Disclaimer Standardı</a>).
+        </p>
+      </div>
+
+      <div class="clause-box">
+        <div class="mono-label" style="margin-bottom: 8px;">3. İNDİRME ÖNCESİ ZORUNLU "CLICKWRAP" İRADE BEYANI VE 4 KATMANLI FİLİGRAN</div>
+        <p style="font-size: 15px; line-height: 25px;">
+          Kullanıcı her <code>.docx</code> ve <code>.pdf</code> paketini indirmeden önce; çıktının yalnızca kendi beyan ettiği parametrelerle derlenmiş bir <strong>ÖN TASLAK (DRAFT)</strong> olduğunu, <code>[TEST_RAPORU_GEREKLİ]</code> alanlarını akredite laboratuvar verileriyle doldurup yetkili mühendisine onaylatmadan resmi makamlara sunmayacağını <em>Clickwrap</em> kutusuyla onaylar. Üretilen her sayfanın üstbilgisine, altbilgisine, diyagonal arka planına ve XMP üstverisine silinemez taslak uyarısı ve <code>SHA-256</code> girdi özeti basılır.
+        </p>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4: TİCARİ PAKETLER VE 90 GÜNLÜK UYGULAMA YOL HARİTASI -->
+    <section class="sec">
+      <div class="sec-head">
+        <div class="mono-label">BÖLÜM 04 · BİRİM EKONOMİSİ VE 90 GÜNLÜK UYGULAMA PLANI</div>
+        <h2>Gelir Modeli, Fiyatlandırma Kurgusu ve Pazara Giriş Takvimi</h2>
+      </div>
+
+      <div class="callout-quote">
+        "Fabrikalardaki mevcut Bimser QDMS veya M-Files sistemleriyle kavga etme; danışmanın ve mühendisin o sistemlere yükleyeceği ürüne özel teknik dosyayı 10 dakikada derleyen vazgeçilmez üretim aracı (IDE) ol."
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Gelir Paketi</th>
+            <th>Hedef Müşteri Profili</th>
+            <th>Fiyatlandırma</th>
+            <th>Birim Ekonomisi ve Müşteri ROI Değeri</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Tekil Ürün Taslak Kredisi</strong></td>
+            <td>Yılda 1–2 yeni makine veya gıda ürünü çıkaran ihracatçı KOBİ'ler</td>
+            <td class="num-col">$49 / ürün paketi</td>
+            <td>Dışarıdan alınan <a href="https://sistempatent.com/ce-belgesi/ce-belgesi-fiyati">1.500–3.000 USD'lik CE/HACCP dosya hazırlama</a> maliyetine karşı %97 tasarruf sağlar; kredi kartıyla anında dönüşüm yaratır.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Danışman &amp; Başdenetçi Pro</strong></td>
+            <td>Bağımsız ISO/CE danışmanları ve butik belgelendirme ofisleri (<a href="https://asandanismanlik.com/ce-teknik-dosya-hazirlama/">Aşan</a>, <a href="https://ekipkalite.com/">Ekip Kalite</a> vb.)</td>
+            <td class="num-col">$79 / ay (Yıllık)</td>
+            <td>Danışmanın müşteri başına 3 gün süren Word/Excel kopyala-yapıştır mesaisini 15 dakikaya indirir; danışmanın kendi müşterilerini sisteme taşımasını sağlar.</td>
+          </tr>
+          <tr>
+            <td><strong>3. İhracatçı Fabrika &amp; Kurumsal</strong></td>
+            <td>Çoklu ürün hattı olan makine, elektronik ve gıda üreticileri (<a href="https://www.fooddocs.com/pricing">FoodDocs</a> / <a href="https://www.ibf-solutions.com/en/ce-marking-software-safexpert">Safexpert</a> segmenti)</td>
+            <td class="num-col">$249 / ay / tesis</td>
+            <td>Sınırsız ürün/BOM derleme, <a href="https://www.tuv.com/world/en/revision-iso-9001-2026.html">ISO 9001:2026</a> boşluk analizi ve EN standart güncelliği takibi sunar; %94 brüt marjla ana ARR motorunu oluşturur.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>90 Günlük Mühendislik ve Pazara Giriş (Go-To-Market) Yol Haritası</h3>
+      <ul class="open-list">
+        <li>
+          <strong>Faz 1 (Gün 1–30) · Çekirdek Derleyici ve Makine/Gıda Kural Paketi (MVP):</strong>
+          PostgreSQL RLS + <code>sha256_audit_ledger</code> veritabanının kurulması; <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng">(EU) 2023/1230 Makine Tüzüğü</a>, <a href="https://eur-lex.europa.eu/eli/dir/2014/35/oj/eng">2014/35/EU LVD</a>, <a href="https://eur-lex.europa.eu/eli/dir/2014/30/oj/eng">2014/30/EU EMC</a>, <a href="https://www.iso.org/standard/65464.html">ISO 22000 HACCP</a> ve <a href="https://blog.auditortrainingonline.com/blog/iso-90012026-transition-dates-confirmed">ISO 9001:2026</a> için ilk 120 deterministik AST kural düğümünün kodlanması; <code>docx.js</code> ve <code>pdf-lib</code> ile 4 katmanlı filigranlı çıktı motorunun tamamlanması.
+        </li>
+        <li>
+          <strong>Faz 2 (Gün 31–60) · "Ücretsiz Standart Güncellik &amp; Boşluk Tarayıcısı" ile Danışman Kazanımı (PLG):</strong>
+          Web sitesinde üye olmadan çalışan ücretsiz bir <em>"Mevcut CE Uygunluk Beyanınızı veya ISO Prosedürünüzü Yükleyin, 30 Saniyede Yürürlükten Kalkmış EN Standartlarını ve ISO 9001:2026 Eksiklerini Görelim"</em> aracının açılması. Eksiklerin listesini ücretsiz gösterip, <strong>ürüne özel düzeltilmiş `.docx` taslak paketini indirmek için $49 tekil kredi veya $79/ay danışman aboneliği</strong> duvarının (paywall) devreye alınması.
+        </li>
+        <li>
+          <strong>Faz 3 (Gün 61–90) · OSB İhracatçı Satışı ve Çift Dilli (TR/EN) Teknik Dosya Ölçeklemesi:</strong>
+          Denizli, Bursa, Konya, Kocaeli ve Gaziantep Organize Sanayi Bölgelerindeki makine, gıda ekipmanı ve elektrikli cihaz ihracatçılarına <em>"20 Ocak 2027 AB Makine Tüzüğü ve ISO 9001:2026 Geçiş Taslağınızı 10 Dakikada Çıkarın"</em> kampanyasıyla doğrudan ulaşılması; 80 danışman ve 50 fabrika abonesiyle <strong>~$22.580 MRR ($270K+ ARR)</strong> hedefine ulaşılması.
+        </li>
+      </ul>
+    </section>
+
+    <!-- KAYNAKLAR -->
+    <section class="sec" style="margin-bottom: 0;">
+      <div class="sec-head">
+        <div class="mono-label">DOĞRULANMIŞ MEVZUAT, PAZAR VE TEKNİK KAYNAKLAR</div>
+        <h2>Referans Dizin</h2>
+      </div>
+      <ol class="sources-list">
+        <li>Dimension Market Research — <a href="https://dimensionmarketresearch.com/report/quality-management-software-market/">Global Quality Management Software (QMS) Market Size &amp; Forecast (2026–2035)</a></li>
+        <li>Avrupa Birliği Resmi Gazetesi (EUR-Lex) — <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng">Regulation (EU) 2023/1230 on Machinery (20 Ocak 2027 Yürürlük)</a> ve <a href="https://eur-lex.europa.eu/eli/dir/2006/42/oj/eng">Directive 2006/42/EC</a></li>
+        <li>Avrupa Birliği Resmi Gazetesi (EUR-Lex) — <a href="https://eur-lex.europa.eu/eli/dir/2014/35/oj/eng">2014/35/EU LVD</a>, <a href="https://eur-lex.europa.eu/eli/dir/2014/30/oj/eng">2014/30/EU EMC</a>, <a href="https://eur-lex.europa.eu/eli/dir/2014/53/oj/eng">2014/53/EU RED</a> ve <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52022XC0629(04)">AB Mavi Rehber (Blue Guide 2022/C 247/01)</a></li>
+        <li>ISO &amp; Denetim Kuruluşları — <a href="https://committee.iso.org/sites/tc176/home/news/content-left-area/news-and-updates/news.html">ISO/TC 176 ISO 9001:2026 Duyurusu</a>, <a href="https://blog.auditortrainingonline.com/blog/iso-90012026-transition-dates-confirmed">Auditor Training Online (ISO 9001:2026 Geçiş Takvimi)</a> ve <a href="https://www.tuv.com/world/en/revision-iso-9001-2026.html">TÜV Rheinland ISO 9001:2026 Rehberi</a></li>
+        <li>Gıda Güvenliği ve HACCP — <a href="https://www.iso.org/standard/65464.html">ISO 22000:2018</a>, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:C:2022:355:FULL">AB Komisyon Bildirimi 2022/C 355/01 (PRPs &amp; HACCP)</a> ve <a href="https://www.fooddocs.com/pricing">FoodDocs HACCP Fiyatlandırması</a></li>
+        <li>Türk Hukuku ve Üretici Sorumluluğu — <a href="https://iupress.istanbul.edu.tr/journal/mecmua/article/urun-guvenligi-ve-teknik-duzenlemeler-kanunu-ugtdk-uyarinca-ureticinin-sorumlulugu?id=776109">İÜ Hukuk Mecmuası (7223 Sayılı Kanun Uyarınca Üreticinin Sorumluluğu)</a>, <a href="https://www.ozderin.av.tr/news-and-events/sozlesmelerdeki-sorumsuzluk-kayitlari-1688727703">Özderin Avukatlık Bürosu (TBK Madde 115–116 Sorumsuzluk Kayıtları)</a> ve <a href="https://dergipark.org.tr/tr/download/article-file/334390">TTK Madde 18/2 Basiretli Tacir İlkesi</a></li>
+        <li>Yazılım ve Veritabanı Altyapısı — <a href="https://zod.dev/">Zod Schema</a>, <a href="https://fastify.dev/">Fastify</a>, <a href="https://docx.js.org/">docx.js</a>, <a href="https://pdf-lib.js.org/">pdf-lib</a>, <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">PostgreSQL RLS</a> ve <a href="https://www.postgresql.org/docs/current/pgcrypto.html">PostgreSQL pgcrypto</a></li>
+      </ol>
+    </section>
+
+    <footer class="folio">
+      <div class="mono-label">DETERMİNİSTİK UYUMLULUK DERLEYİCİSİ · MASTER PLAN</div>
+      <div class="mono-label">SAYFA 1 / 1 · KASIM 2026</div>
+    </footer>
+  </div>
+</body>
+</html>

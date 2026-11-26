@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" rx="16" fill="#0B1120"/>
+  <path d="M0 90H960M0 180H960M0 270H960M0 360H960M0 450H960" stroke="#1E293B" stroke-width="1"/>
+  <path d="M120 0V540M240 0V540M360 0V540M480 0V540M600 0V540M720 0V540M840 0V540" stroke="#1E293B" stroke-width="1"/>
+  <rect x="52" y="56" width="856" height="428" rx="14" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <text x="86" y="102" fill="#22D3EE" font-family="monospace" font-size="14" font-weight="700">ISOHACCP · 5 AŞAMALI DETERMİNİSTİK DERLEME HATTI (BOM → TEKNİK DOSYA)</text>
+  <rect x="86" y="138" width="166" height="128" rx="10" fill="#1E293B" stroke="#06B6D4" stroke-width="2"/>
+  <text x="104" y="172" fill="#67E8F9" font-family="monospace" font-size="12" font-weight="700">01 · GİRDİ VEKTÖRÜ</text>
+  <text x="104" y="198" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">BOM &amp; SI Parametre</text>
+  <text x="104" y="222" fill="#94A3B8" font-family="sans-serif" font-size="12">380V / Bar / °C / RF / Gıda</text>
+  <text x="104" y="242" fill="#94A3B8" font-family="monospace" font-size="11">Excel / CSV → Normalizasyon</text>
+
+  <path d="M254 202H286" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="288" y="138" width="176" height="128" rx="10" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+  <text x="306" y="172" fill="#6EE7B7" font-family="monospace" font-size="12" font-weight="700">02 · KURAL MOTORU</text>
+  <text x="306" y="198" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">215 Kural &amp; C-Tipi</text>
+  <text x="306" y="222" fill="#94A3B8" font-family="sans-serif" font-size="12">Karşılıklı Dışlama DAG</text>
+  <text x="306" y="242" fill="#94A3B8" font-family="monospace" font-size="11">EN 1672-2 · ISO 16090 · 415</text>
+
+  <path d="M466 202H498" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="500" y="138" width="176" height="128" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/>
+  <text x="518" y="172" fill="#FCD34D" font-family="monospace" font-size="12" font-weight="700">03 · 3D CAD &amp; KANIT</text>
+  <text x="518" y="198" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">WebGL İkiz &amp; Kilitler</text>
+  <text x="518" y="222" fill="#94A3B8" font-family="sans-serif" font-size="12">PLr / ATEX / Sıçrama Zonu</text>
+  <text x="518" y="242" fill="#94A3B8" font-family="monospace" font-size="11">Tedarikçi PDF Portali</text>
+
+  <path d="M678 202H710" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="712" y="138" width="164" height="128" rx="10" fill="#1E293B" stroke="#F97316" stroke-width="2"/>
+  <text x="730" y="172" fill="#FDBA74" font-family="monospace" font-size="12" font-weight="700">04 · MÜHÜRLÜ İHRACAT</text>
+  <text x="730" y="198" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">DOCX · PDF · .ZIP</text>
+  <text x="730" y="222" fill="#94A3B8" font-family="sans-serif" font-size="12">QR Tip Etiketi + SBOM</text>
+  <text x="730" y="242" fill="#94A3B8" font-family="monospace" font-size="11">4× SHA-256 Kanıt Zinciri</text>
+
+  <rect x="86" y="302" width="790" height="148" rx="10" fill="#0B1324" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="110" y="334" fill="#94A3B8" font-family="monospace" font-size="12">CANLI TELEMETRİ · MAKİNE SİMÜLASYONU</text>
+  <rect x="110" y="356" width="175" height="68" rx="8" fill="#1E293B"/>
+  <text x="124" y="382" fill="#94A3B8" font-family="monospace" font-size="11">BESLEME / BASINÇ</text>
+  <text x="124" y="408" fill="#22D3EE" font-family="sans-serif" font-size="18" font-weight="700">380V · 4.2 bar</text>
+
+  <rect x="305" y="356" width="175" height="68" rx="8" fill="#1E293B"/>
+  <text x="319" y="382" fill="#94A3B8" font-family="monospace" font-size="11">GÜVENLİK PLr</text>
+  <text x="319" y="408" fill="#10B981" font-family="sans-serif" font-size="18" font-weight="700">EN ISO 13849 PLd</text>
+
+  <rect x="500" y="356" width="175" height="68" rx="8" fill="#1E293B"/>
+  <text x="514" y="382" fill="#94A3B8" font-family="monospace" font-size="11">SİBER &amp; TELSİZ</text>
+  <text x="514" y="408" fill="#FCD34D" font-family="sans-serif" font-size="18" font-weight="700">CRA SBOM v1.5</text>
+
+  <rect x="695" y="356" width="160" height="68" rx="8" fill="#1E293B"/>
+  <text x="709" y="382" fill="#94A3B8" font-family="monospace" font-size="11">HAZIRLIK DURUMU</text>
+  <text x="709" y="408" fill="#F97316" font-family="sans-serif" font-size="18" font-weight="700">%100 HAZIR</text>
+</svg>
