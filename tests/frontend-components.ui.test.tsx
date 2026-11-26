@@ -54,11 +54,14 @@ describe('Frontend React UI Component Tests', () => {
       })
     );
 
-    expect(screen.getByText(/Teknik Dosyaları Promptla Değil/i)).toBeTruthy();
+    expect(screen.getByText(/3 Hafta Değil, 15 Dakikada/i)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Dil Değiştir' }));
-    expect(screen.getByText(/Compile Technical Files with a Deterministic Engine/i)).toBeTruthy();
+    expect(screen.getByText(/15 Minutes — Not 3 Weeks/i)).toBeTruthy();
 
-    fireEvent.click(screen.getAllByRole('button', { name: /Request Demo/i })[0]);
+    fireEvent.click(screen.getByRole('tab', { name: /CE & ISO Consultancies/i }));
+    expect(screen.getByText(/Deliver 5x more client technical files/i)).toBeTruthy();
+
+    fireEvent.click(screen.getAllByRole('button', { name: /Request Enterprise Demo/i })[0]);
     expect(screen.getByRole('dialog')).toBeTruthy();
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).toBeNull();

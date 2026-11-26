@@ -10,8 +10,8 @@ staff-console/dist/
 *.tsbuildinfo
 
 # Local embedded databases, backups & runtime data
-data/
-backups/
+/data/
+/backups/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm

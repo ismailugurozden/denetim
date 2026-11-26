@@ -23,11 +23,13 @@ test.describe('ISOHACCP V6.0 Live Dual-Port End-to-End Suite', () => {
     );
     expect(brokenImgs).toBe(0);
 
-    // 2. TR -> EN language switch & back
+    // 2. TR -> EN language switch & back + persona tab check
     await page.getByRole('button', { name: 'Dil Değiştir' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Compile Technical Files');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('15 Minutes');
+    await page.getByRole('tab', { name: /CE & ISO Consultancies/i }).click();
+    await expect(page.getByText(/Deliver 5x more client technical files/i)).toBeVisible();
     await page.getByRole('button', { name: 'Dil Değiştir' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Teknik Dosyaları Promptla Değil');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('15 Dakikada Hazırlayın');
 
     // 3. Legal KVKK & System Status routes
     await page.goto(`${CUSTOMER_URL}/legal/kvkk`, { waitUntil: 'domcontentloaded' });
